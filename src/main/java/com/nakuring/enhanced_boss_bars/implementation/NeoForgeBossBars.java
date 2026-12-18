@@ -35,7 +35,7 @@ public final class NeoForgeBossBars implements BossBars {
                     getKey(bar),
                     bar.getColor().getName(),
                     bar.getProgress(),
-                    bar.getName().getString()
+                    bar.getName()
             ));
             count++;
         }

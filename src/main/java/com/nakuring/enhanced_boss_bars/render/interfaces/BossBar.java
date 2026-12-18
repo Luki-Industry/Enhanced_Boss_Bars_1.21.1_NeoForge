@@ -1,5 +1,6 @@
 package com.nakuring.enhanced_boss_bars.render.interfaces;
 import com.nakuring.enhanced_boss_bars.util.BossBarKey;
+import net.minecraft.network.chat.Component;
 
 import java.util.UUID;
 
@@ -8,5 +9,5 @@ public record BossBar(
         BossBarKey key,
         String color,
         float percent,
-        String name
+        Component name
 ) {}

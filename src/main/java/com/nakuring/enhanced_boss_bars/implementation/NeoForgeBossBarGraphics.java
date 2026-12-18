@@ -4,6 +4,7 @@ import com.nakuring.enhanced_boss_bars.render.interfaces.BossBarGraphics;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 public class NeoForgeBossBarGraphics implements BossBarGraphics {
@@ -53,7 +54,7 @@ public class NeoForgeBossBarGraphics implements BossBarGraphics {
 
     @Override
     public void drawText(
-            String text,
+            Component text,
             int x,
             int y,
             int color,

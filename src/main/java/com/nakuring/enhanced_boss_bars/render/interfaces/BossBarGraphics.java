@@ -1,5 +1,6 @@
 package com.nakuring.enhanced_boss_bars.render.interfaces;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 public interface BossBarGraphics {
@@ -19,7 +20,7 @@ public interface BossBarGraphics {
     );
 
     void drawText(
-            String text,
+            Component text,
             int x,
             int y,
             int color,

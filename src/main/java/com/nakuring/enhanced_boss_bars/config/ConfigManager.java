@@ -1,6 +1,7 @@
 package com.nakuring.enhanced_boss_bars.config;
 
 import com.nakuring.enhanced_boss_bars.config.util.BossBarConfig;
+import com.nakuring.enhanced_boss_bars.config.util.BossBarPositionConfig;
 import com.nakuring.enhanced_boss_bars.config.util.GeneralConfig;
 import com.nakuring.enhanced_boss_bars.interfaces.Platform;
 import com.nakuring.enhanced_boss_bars.util.BossBarKey;
@@ -51,6 +52,12 @@ public final class ConfigManager {
         if (config.boss_bars == null) {
             config.boss_bars = new HashMap<>();
         }
+        if (config.wither_position == null) {
+            config.wither_position = new BossBarPositionConfig();
+        }
+        if (config.ender_dragon_position == null) {
+            config.ender_dragon_position = new BossBarPositionConfig();
+        }
 
         GeneralConfig general = config.general;
 
@@ -66,6 +73,15 @@ public final class ConfigManager {
         general.position_x = Math.clamp(general.position_x, 0, 100);
         general.position_y = Math.clamp(general.position_y, 0, 100);
         general.max_boss_bars = Math.clamp(general.max_boss_bars, 1, 10);
+
+        config.wither_position.position_x =
+                Math.clamp(config.wither_position.position_x, 0, 100);
+        config.wither_position.position_y =
+                Math.clamp(config.wither_position.position_y, 0, 100);
+        config.ender_dragon_position.position_x =
+                Math.clamp(config.ender_dragon_position.position_x, 0, 100);
+        config.ender_dragon_position.position_y =
+                Math.clamp(config.ender_dragon_position.position_y, 0, 100);
 
         config.boss_bars.replaceAll(
                 (key, value) -> value == null ? new BossBarConfig() : value

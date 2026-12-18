@@ -24,6 +24,12 @@ public final class NeoForgeClientEvents {
     private static final NeoForgeBossBarGraphics graphics = new NeoForgeBossBarGraphics();
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onBossBarPosition(CustomizeGuiOverlayEvent.BossEventProgress event) {
+        if (Minecraft.getInstance().player == null || !ConfigManager.generalConfig().enhanced_boss_bars_enabled) return;
+        pipeline.updateBossBarEvent(event);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBossBarRender(CustomizeGuiOverlayEvent.BossEventProgress event) {
         if (Minecraft.getInstance().player == null || !ConfigManager.generalConfig().enhanced_boss_bars_enabled) return;
         event.setCanceled(true);

@@ -5,6 +5,7 @@ import com.nakuring.enhanced_boss_bars.render.util.BossBarLayout;
 import com.nakuring.enhanced_boss_bars.render.util.BossBarTextures;
 import com.nakuring.enhanced_boss_bars.util.BossBarData;
 import com.nakuring.enhanced_boss_bars.util.BossBarEntry;
+import net.minecraft.network.chat.Component;
 
 import java.util.Map;
 
@@ -26,7 +27,7 @@ public class BossBarRender {
             BossBarLayout layout,
             BossBarTextures textures,
             float percent,
-            String name
+            Component name
     ) {
 
         BossBarData boss_bar = entry.data();
@@ -40,7 +41,13 @@ public class BossBarRender {
             drawHealth(bridge, boss_bar, layout, textures, percent);
         }
 
-        if (entry.generic()) drawName(bridge, entry, layout, name);
+        if (entry.generic()) {
+            drawName(bridge, entry, layout, name, layout.name_x(), layout.name_y());
+        } else if (entry.key().value().equals("entity.minecraft.wither")) {
+            int name_x = layout.x() - bridge.textWidth(name.getString()) / 2;
+            int name_y = layout.overlay_y() + 28;
+            drawName(bridge, entry, layout, name, name_x, name_y);
+        }
     }
 
     private void drawHealth(BossBarGraphics bridge, BossBarData boss_bar, BossBarLayout layout, BossBarTextures textures, float percent) {
@@ -83,11 +90,16 @@ public class BossBarRender {
         );
     }
 
-    private void drawName(BossBarGraphics bridge, BossBarEntry entry, BossBarLayout layout, String name) {
+    private void drawName(
+            BossBarGraphics bridge,
+            BossBarEntry entry,
+            BossBarLayout layout,
+            Component name,
+            int x,
+            int y
+    ) {
         int color = colors.getOrDefault(entry.key().value(), 0xFFFFFF);
-
-        int x = layout.name_x();
-        int y = layout.name_y();
+        String plain_name = name.getString();
 
         int[][] outline = {
                 {-1,0},{1,0},{0,-1},{0,1},
@@ -95,7 +107,7 @@ public class BossBarRender {
         };
 
         for (int[] o : outline)
-            bridge.drawText(name, x + o[0], y + o[1], 0x161616, false
+            bridge.drawText(Component.literal(plain_name), x + o[0], y + o[1], 0x161616, false
             );
 
         bridge.drawText(name, x, y, color, false);

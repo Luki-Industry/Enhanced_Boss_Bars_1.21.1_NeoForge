@@ -13,6 +13,27 @@ public class BossBarMatcher {
             return entry;
         }
 
+        BossBarKey vanilla_boss_key = name_key.type() == BossBarKey.Type.contains
+                ? switch (color) {
+                    case "purple" -> new BossBarKey(
+                            "entity.minecraft.wither",
+                            BossBarKey.Type.translation
+                    );
+                    case "pink" -> new BossBarKey(
+                            "entity.minecraft.ender_dragon",
+                            BossBarKey.Type.translation
+                    );
+                    default -> null;
+                }
+                : null;
+
+        if (vanilla_boss_key != null) {
+            BossBarEntry vanilla_boss = BossBarsManager.getBossBar(vanilla_boss_key);
+            if (vanilla_boss != null && vanilla_boss.data() != null && vanilla_boss.isEnabled()) {
+                return vanilla_boss;
+            }
+        }
+
         return BossBarsManager.getBossBar(
                 new BossBarKey(
                         color,

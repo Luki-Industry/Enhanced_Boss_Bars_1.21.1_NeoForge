@@ -2,6 +2,7 @@ package com.nakuring.enhanced_boss_bars.config;
 
 import com.nakuring.enhanced_boss_bars.BossBarsManager;
 import com.nakuring.enhanced_boss_bars.config.util.BossBarConfig;
+import com.nakuring.enhanced_boss_bars.config.util.BossBarPositionConfig;
 import com.nakuring.enhanced_boss_bars.config.util.GeneralConfig;
 import com.nakuring.enhanced_boss_bars.util.BossBarData;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
@@ -180,6 +181,16 @@ public class ClothConfigScreen {
 
         general.addEntry(enhanced_boss_bars_enabled_entry);
         general.addEntry(position);
+        general.addEntry(positionOverride(
+                entryBuilder,
+                "Wither position",
+                ConfigManager.config().wither_position
+        ));
+        general.addEntry(positionOverride(
+                entryBuilder,
+                "Ender Dragon position",
+                ConfigManager.config().ender_dragon_position
+        ));
         general.addEntry(boss_bars);
         general.addEntry(preview);
 
@@ -258,5 +269,50 @@ public class ClothConfigScreen {
         current_screen = screen;
 
         return screen;
+    }
+
+    private static SubCategoryListEntry positionOverride(
+            ConfigEntryBuilder entryBuilder,
+            String title,
+            BossBarPositionConfig position
+    ) {
+        BooleanListEntry enabled = entryBuilder
+                .startBooleanToggle(
+                        Component.literal("Use custom position"),
+                        position.enabled
+                )
+                .setDefaultValue(false)
+                .setSaveConsumer(value -> position.enabled = value)
+                .build();
+
+        IntegerSliderEntry horizontal = entryBuilder
+                .startIntSlider(
+                        Component.literal("Horizontal position (%)"),
+                        position.position_x,
+                        0,
+                        100
+                )
+                .setDefaultValue(50)
+                .setSaveConsumer(value -> position.position_x = value)
+                .build();
+
+        IntegerSliderEntry vertical = entryBuilder
+                .startIntSlider(
+                        Component.literal("Vertical position (%)"),
+                        position.position_y,
+                        0,
+                        100
+                )
+                .setDefaultValue(1)
+                .setSaveConsumer(value -> position.position_y = value)
+                .build();
+
+        return entryBuilder
+                .startSubCategory(
+                        Component.literal(title),
+                        List.of(enabled, horizontal, vertical)
+                )
+                .setExpanded(false)
+                .build();
     }
 }

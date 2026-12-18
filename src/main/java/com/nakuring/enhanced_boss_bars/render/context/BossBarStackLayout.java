@@ -18,6 +18,7 @@ public class BossBarStackLayout {
     private final double effective_scale;
 
     private final int horizontal_position;
+    private final int vertical_position;
 
     private int anchorX;
     private int current_bar_y;
@@ -28,13 +29,32 @@ public class BossBarStackLayout {
             int screen_height,
             double effective_scale
     ) {
+        this(
+                config,
+                screen_width,
+                screen_height,
+                effective_scale,
+                config.position_x,
+                config.position_y
+        );
+    }
+
+    public BossBarStackLayout(
+            GeneralConfig config,
+            int screen_width,
+            int screen_height,
+            double effective_scale,
+            int horizontal_position,
+            int vertical_position
+    ) {
         this.config = config;
         this.screen_width = screen_width;
         this.screen_height = screen_height;
 
         this.effective_scale = effective_scale;
 
-        this.horizontal_position = config.position_x;
+        this.horizontal_position = horizontal_position;
+        this.vertical_position = vertical_position;
     }
 
     public void prepare(List<PreparedBossBar> prepared_boss_bars) {
@@ -74,7 +94,7 @@ public class BossBarStackLayout {
     }
 
     private int calculateStartingY(int stack_height) {
-        int anchorY = (int) (screen_height * (config.position_y / 100.0));
+        int anchorY = (int) (screen_height * (vertical_position / 100.0));
         int scaled_stack_height = (int) Math.ceil(stack_height * effective_scale);
 
         if (isDirectionDown()) {
