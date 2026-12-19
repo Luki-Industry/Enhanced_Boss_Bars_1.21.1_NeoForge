@@ -30,6 +30,9 @@ public class ClothConfigScreen {
     public static BooleanListEntry bar_preview_entry;
     public static IntegerSliderEntry max_boss_bars_entry;
     public static BooleanListEntry max_boss_bars_preview_entry;
+    public static BooleanListEntry wither_christmas_hat_entry;
+    public static BooleanListEntry ender_dragon_christmas_hat_entry;
+    public static BooleanListEntry ender_dragon_christmas_garland_entry;
 
     public static me.shedaniel.clothconfig2.gui.ClothConfigScreen getCurrentScreen() {
         return current_screen;
@@ -142,6 +145,33 @@ public class ClothConfigScreen {
                 .setSaveConsumer(value -> general_config.max_boss_bars_preview = value)
                 .build();
 
+        wither_christmas_hat_entry = entryBuilder
+                .startBooleanToggle(
+                        Component.literal("Christmas hat on Withers"),
+                        general_config.wither_christmas_hat
+                )
+                .setDefaultValue(false)
+                .setSaveConsumer(value -> general_config.wither_christmas_hat = value)
+                .build();
+
+        ender_dragon_christmas_hat_entry = entryBuilder
+                .startBooleanToggle(
+                        Component.literal("Christmas hat on the Ender Dragon"),
+                        general_config.ender_dragon_christmas_hat
+                )
+                .setDefaultValue(false)
+                .setSaveConsumer(value -> general_config.ender_dragon_christmas_hat = value)
+                .build();
+
+        ender_dragon_christmas_garland_entry = entryBuilder
+                .startBooleanToggle(
+                        Component.literal("Garland on the Ender Dragon"),
+                        general_config.ender_dragon_christmas_garland
+                )
+                .setDefaultValue(false)
+                .setSaveConsumer(value -> general_config.ender_dragon_christmas_garland = value)
+                .build();
+
         SubCategoryListEntry position = entryBuilder
                 .startSubCategory(
                         Component.literal("Position"),
@@ -179,6 +209,18 @@ public class ClothConfigScreen {
                 .setExpanded(true)
                 .build();
 
+        SubCategoryListEntry christmas_accessories = entryBuilder
+                .startSubCategory(
+                        Component.literal("Christmas accessories"),
+                        List.of(
+                                wither_christmas_hat_entry,
+                                ender_dragon_christmas_hat_entry,
+                                ender_dragon_christmas_garland_entry
+                        )
+                )
+                .setExpanded(false)
+                .build();
+
         general.addEntry(enhanced_boss_bars_enabled_entry);
         general.addEntry(position);
         general.addEntry(positionOverride(
@@ -193,6 +235,7 @@ public class ClothConfigScreen {
         ));
         general.addEntry(boss_bars);
         general.addEntry(preview);
+        general.addEntry(christmas_accessories);
 
         Map<String, ConfigCategory> categories = new LinkedHashMap<>();
 

@@ -11,6 +11,9 @@ public class GeneralConfig {
     public boolean bar_preview = false;
     public int max_boss_bars = 3;
     public boolean max_boss_bars_preview = false;
+    public boolean wither_christmas_hat = false;
+    public boolean ender_dragon_christmas_hat = false;
+    public boolean ender_dragon_christmas_garland = false;
 
     public enum HorizontalAlignment {
         Left,

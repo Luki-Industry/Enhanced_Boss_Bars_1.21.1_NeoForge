@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "BossHealthOverlayMixin",
-    "ClothConfigScreenMixin"
+    "ClothConfigScreenMixin",
+    "EnderDragonRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
